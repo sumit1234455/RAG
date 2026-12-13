@@ -1,0 +1,10 @@
+export type User = { id: number; name: string; email: string; role: string };
+export type DocumentItem = { id: number; filename: string; content_type: string; status: string; upload_date: string };
+export type Citation = { document_id: number; filename: string; chunk_id: number; page_number?: number | null; excerpt: string };
+export type Chat = { id: number; title: string; created_at: string; last_message?: string | null; message_count?: number };
+export type Message = { id: number; role: "user" | "assistant"; content: string; timestamp: string; citations: Citation[] };
+export type AskResponse = { chat_id: number; answer: string; citations: Citation[] };
+export type Summary = { id: number; document_id: number; short_summary: string; detailed_summary: string; key_concepts: string[]; important_definitions: { term: string; definition: string }[]; study_notes: string; created_at: string };
+export type QuizQuestion = { type: "mcq" | "true_false" | "short_answer"; question: string; options: string[]; correct_answer: string; explanation: string };
+export type Quiz = { id: number; document_id?: number | null; difficulty: string; questions: QuizQuestion[]; created_at: string };
+export type Analytics = { total_users: number; total_documents: number; total_questions_asked: number; total_quizzes: number; most_active_users: { name: string; email: string; questions: number }[] };
